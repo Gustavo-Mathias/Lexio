@@ -7,6 +7,13 @@ export type Cliente = {
   telefone: string | null
   email: string | null
   createdAt: string
+  totalCasos: number
+  casosAtivos: number
+  proximoPrazoId: string | null
+  proximoPrazoCasoId: string | null
+  proximoPrazoTitulo: string | null
+  proximoPrazoData: string | null
+  proximoPrazoStatus: string | null
 }
 
 export type CriarClienteInput = {

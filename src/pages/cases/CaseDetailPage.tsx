@@ -37,7 +37,7 @@ function compactCurrency(v: number) {
 
 const STAGE_SUBTITLE: Record<EtapaPipeline, string> = {
   cadastro: 'Preencha os dados essenciais do caso.',
-  documentos: 'Anexe os documentos que embasam a peça.',
+  documentos: 'Descreva os fatos que embasam a peça.',
   pecas: 'Gere a peça jurídica com IA.',
   prazos: 'Acompanhe os prazos processuais do caso.',
   revisao: 'Valide a execução jurídica antes da conclusão.',

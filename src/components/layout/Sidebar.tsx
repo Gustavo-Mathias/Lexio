@@ -1,5 +1,4 @@
 import {
-  BookOpen,
   CalendarClock,
   Home,
   Settings,
@@ -13,7 +12,6 @@ const navItems = [
   { to: '/', label: 'Início', icon: Home },
   { to: '/clientes', label: 'Clientes', icon: Users },
   { to: '/prazos', label: 'Prazos', icon: CalendarClock },
-  { to: '/biblioteca', label: 'Modelo de Peças', icon: BookOpen },
   { to: '/profile', label: 'Configurações', icon: Settings },
 ]
 

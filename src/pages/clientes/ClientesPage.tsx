@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronRight, Search, Trash2, User, Users } from 'lucide-react'
+import { CalendarClock, ChevronRight, Search, Trash2, User, Users } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { ResolverClienteComCasosDialog } from '@/components/ui/ResolverClienteComCasosDialog'
@@ -106,6 +106,21 @@ export function ClientesPage() {
 
               <p className="case-tile-number">{c.cpfCnpj ?? 'CPF/CNPJ não informado'}</p>
               <p className="case-tile-area">{c.telefone ?? c.email ?? 'Sem contato cadastrado'}</p>
+
+              <div className="cliente-tile-summary">
+                <span className="cliente-tile-casos">
+                  {c.totalCasos === 0 ? 'Nenhum caso' : `${c.totalCasos} caso${c.totalCasos !== 1 ? 's' : ''}`}
+                  {c.casosAtivos > 0 && ` · ${c.casosAtivos} ativo${c.casosAtivos !== 1 ? 's' : ''}`}
+                </span>
+                {c.proximoPrazoTitulo ? (
+                  <span className={`cliente-tile-prazo status-${c.proximoPrazoStatus ?? 'seguro'}`}>
+                    <CalendarClock size={12} />
+                    {c.proximoPrazoTitulo} · {formatDate(c.proximoPrazoData!)}
+                  </span>
+                ) : (
+                  <span className="cliente-tile-prazo muted">Sem prazo pendente</span>
+                )}
+              </div>
 
               <div className="case-tile-divider" />
 
