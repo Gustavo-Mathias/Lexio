@@ -19,6 +19,7 @@ const PLAN_LABEL: Record<User['plan'], string> = {
   free: 'Plano Gratuito',
   solo: 'Advogado · Solo',
   pro: 'Senior Counsel',
+  acervo: 'Acervo',
 }
 
 function initials(name?: string) {

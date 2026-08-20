@@ -7,6 +7,7 @@ import { useAuthStore } from '@/store/authStore'
 export function ProtectedRoute({ children }: PropsWithChildren) {
   const accessToken = useAuthStore((state) => state.accessToken)
   const setTokens = useAuthStore((state) => state.setTokens)
+  const user = useAuthStore((state) => state.user)
   const location = useLocation()
 
   const { isLoading } = useQuery({
@@ -26,6 +27,13 @@ export function ProtectedRoute({ children }: PropsWithChildren) {
 
   if (!accessToken) {
     return <Navigate to="/login" state={{ from: location }} replace />
+  }
+
+  // Conta cadastrada só pelo Acervo (sem contratar o Orbian Legal) — não tem
+  // acesso ao sistema de gestão de casos, só ao próprio Acervo.
+  if (user?.plan === 'acervo') {
+    window.location.href = '/acervo/'
+    return <div className="screen-loader">Redirecionando para o Acervo...</div>
   }
 
   return children

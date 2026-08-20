@@ -10,7 +10,7 @@ export type User = {
   id: string
   name: string
   email: string
-  plan: 'free' | 'solo' | 'pro'
+  plan: 'free' | 'solo' | 'pro' | 'acervo'
 }
 
 // Status alinhados ao backend (PRD)
