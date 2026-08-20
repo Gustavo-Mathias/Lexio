@@ -5,6 +5,19 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
+    # Cloud Run termina TLS na borda e encaminha HTTP puro pro container na
+    # porta interna (8080) — sem isso, qualquer redirect automático do nginx
+    # (ex.: "/acervo" -> "/acervo/") monta a URL com http:// e :8080, que não
+    # é acessível de fora. Location relativo resolve certo contra o domínio
+    # público de onde o navegador realmente veio.
+    absolute_redirect off;
+
+    # nginx redireciona "/acervo" -> "/acervo/" sozinho por causa da location
+    # com barra abaixo; deixa isso explícito em vez de depender do padrão.
+    location = /acervo {
+        return 301 /acervo/;
+    }
+
     location /api/ {
         proxy_pass ${BACKEND_URL}/api/;
         proxy_ssl_server_name on;
