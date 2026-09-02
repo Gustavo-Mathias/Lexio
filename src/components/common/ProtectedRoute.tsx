@@ -30,9 +30,11 @@ export function ProtectedRoute({ children }: PropsWithChildren) {
   }
 
   // Conta cadastrada só pelo Acervo (sem contratar o Orbian Legal) — não tem
-  // acesso ao sistema de gestão de casos, só ao próprio Acervo.
+  // acesso ao sistema de gestão de casos, só ao próprio Acervo. O Acervo mora
+  // num domínio separado (orbianlegal.com.br), não num subcaminho daqui —
+  // precisa ser URL absoluta.
   if (user?.plan === 'acervo') {
-    window.location.href = '/acervo/'
+    window.location.href = 'https://orbianlegal.com.br/'
     return <div className="screen-loader">Redirecionando para o Acervo...</div>
   }
 

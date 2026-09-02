@@ -7,51 +7,11 @@ server {
 
     # Cloud Run termina TLS na borda e encaminha HTTP puro pro container na
     # porta interna (8080) — sem isso, qualquer redirect automático do nginx
-    # (ex.: "/acervo" -> "/acervo/") monta a URL com http:// e :8080, que não
-    # é acessível de fora. Location relativo resolve certo contra o domínio
-    # público de onde o navegador realmente veio.
+    # monta a URL com http:// e :8080, que não é acessível de fora.
     absolute_redirect off;
-
-    # nginx redireciona "/acervo" -> "/acervo/" sozinho por causa da location
-    # com barra abaixo; deixa isso explícito em vez de depender do padrão.
-    location = /acervo {
-        return 301 /acervo/;
-    }
-
-    location = /acervo-lp {
-        return 301 /acervo-lp/;
-    }
-
-    location = /lp {
-        return 301 /lp/;
-    }
 
     location /api/ {
         proxy_pass ${BACKEND_URL}/api/;
-        proxy_ssl_server_name on;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    location /acervo/ {
-        proxy_pass ${ACERVO_URL}/acervo/;
-        proxy_ssl_server_name on;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    location /acervo-lp/ {
-        proxy_pass ${LP_ACERVO_URL}/acervo-lp/;
-        proxy_ssl_server_name on;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    location /lp/ {
-        proxy_pass ${LP_URL}/lp/;
         proxy_ssl_server_name on;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
